@@ -1,0 +1,28 @@
+# Configuration for JIT Model Inference workflow.
+#
+# These defaults match the standard ImageNet inference pipeline
+# used in tch-rs examples.
+
+# Model export settings
+export:
+  method: trace           # "trace" or "script"
+  model_name: resnet18    # torchvision model name
+  output_path: model.pt   # output TorchScript file
+
+# Preprocessing settings (ImageNet defaults)
+preprocessing:
+  image_size: 224
+  mean: [0.485, 0.456, 0.406]
+  std: [0.229, 0.224, 0.225]
+
+# Inference settings
+inference:
+  device: cpu             # "cpu" or "cuda"
+  top_k: 5               # number of top predictions to return
+  benchmark_runs: 10      # number of runs for benchmarking
+
+# Rust-side CModule loading
+rust:
+  # Maps to CModule::load vs CModule::load_on_device
+  load_on_device: false
+  device: cpu
